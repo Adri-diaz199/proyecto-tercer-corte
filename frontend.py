@@ -17,7 +17,7 @@ from kivy.uix.screenmanager import ScreenManager, Screen, SlideTransition
 from kivy.uix.scrollview import ScrollView
 from kivy.uix.textinput import TextInput
 
-import function_to_interface as backend
+import funcionalidad_basica as backend
 from kivy.uix.filechooser import FileChooserListView
 from kivy.uix.popup import Popup
 
@@ -581,17 +581,19 @@ class IndexScreen(RichScreen):
 
         for i in range(len(folders_list)):
             folder = folders_list[i]
-            total_canciones = len(folder) - 1
-            btn_folder = StyledButton(
-                text=f"CARPETA:  {folder[0].upper()}   |   {total_canciones} PISTAS",
-                bg_color=C_VIOLET,
-                hover_color=C_ORANGE,
-                border_color=C_AMBER,
-                size_hint_y=None,
-                height=46
-            )
-            btn_folder.bind(on_release=lambda inst, f=folder: self.open_folder(f))
-            self.folders_container.add_widget(btn_folder)
+            for folder_name in folder:
+                canciones = folder[folder_name]
+                total_canciones = len(canciones)
+                btn_folder = StyledButton(
+                    text=f"CARPETA:  {folder_name.upper()}   |   {total_canciones} PISTAS",
+                    bg_color=C_VIOLET,
+                    hover_color=C_ORANGE,
+                    border_color=C_AMBER,
+                    size_hint_y=None,
+                    height=46
+                )
+                btn_folder.bind(on_release=lambda inst, f=folder: self.open_folder(f))
+                self.folders_container.add_widget(btn_folder)
 
     def on_create_folder(self, *args):
         mail = App.get_running_app().current_user
@@ -816,17 +818,23 @@ class FolderMenuScreen(RichScreen):
 
     def on_pre_enter(self):
         folder = App.get_running_app().current_folder
-        self.title_lbl.text = folder[0].upper()
-        self.sub_lbl.text = f"TOTAL DE CANCIONES: {len(folder) - 1}"
-        self.status_label.text = "Selecciona una pista para reproducir"
+        folder_name = ""
+        for key in folder:
+            folder_name = key
+        self.title_lbl.text = folder_name.upper()
         self.refresh_songs()
 
     def refresh_songs(self):
         self.songs_container.clear_widgets()
         folder = App.get_running_app().current_folder
-        self.sub_lbl.text = f"TOTAL DE CANCIONES: {len(folder) - 1}"
 
-        if len(folder) <= 1:
+        songs_list = []
+        for key in folder:
+            songs_list = folder[key]
+
+        self.sub_lbl.text = f"TOTAL DE CANCIONES: {len(songs_list)}"
+
+        if len(songs_list) == 0:
             self.songs_container.add_widget(Label(
                 text="Esta carpeta está vacía. Agrega la ruta de un audio arriba.",
                 color=C_TEXT_MUTED,
@@ -836,10 +844,10 @@ class FolderMenuScreen(RichScreen):
             ))
             return
 
-        for i in range(1, len(folder)):
-            song_name = os.path.basename(folder[i])
+        for i in range(len(songs_list)):
+            song_name = os.path.basename(songs_list[i])
             btn_song = StyledButton(
-                text=f"PISTA #{i}   —   {song_name}",
+                text=f"PISTA #{i + 1}   —   {song_name}",
                 bg_color=C_PLUM_LIGHT,
                 hover_color=C_VIOLET,
                 border_color=C_ORANGE,
