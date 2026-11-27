@@ -44,65 +44,42 @@ def sign_up_request(mail, password, password_verification):
     return mail, "Correo guardado exitosamente"
     
 
-def sign_in_request():
+def sign_in_request(mail, password):
     if len(registered_users) == 0:
-        print("No hay cuentas registradas. Por favor regístrese primero.")
-        return None
+        return None, "No hay cuentas registradas. Por favor regístrese primero."
 
-    mail = input("Ingrese su correo: ")
     found_it = False
-
     for registered_mail in registered_users:
         if registered_mail == mail:
             found_it = True
 
-    if not found_it:
-        print("Error: El correo ingresado no está registrado.")
-        return None
+    if found_it == False:
+        return None, "Error: El correo ingresado no está registrado."
 
-    password = input("Ingrese su contraseña: ")
     user_data = registered_users[mail]
 
     new_hash = hashlib.pbkdf2_hmac(
-        "sha256", 
-        password.encode("utf-8"), 
-        user_data["salt"], 100000)
+        "sha256",
+        password.encode("utf-8"),
+        user_data["salt"],
+        100000
+    )
 
     if new_hash == user_data["hash"]:
-        print("Inicio de sesión válido.")
-        return mail
+        return mail, "Inicio de sesión válido."
 
-    print("Error: Contraseña incorrecta.")
-    return None
+    return None, "Error: Contraseña incorrecta."
 
-def mail_verification(mail):
-    at_counter = 0
-    point_counter = 0
-    count_aux = 0
-    for i in mail:
-        if(mail[count_aux] == "@"):
-            at_counter = at_counter + 1
-        if(mail[count_aux] == "."):
-            point_counter = point_counter + 1
+def create_folder(mail, folder_name):
+    if folder_name == "":
+        return None, "Ingrese un nombre para la carpeta."
 
-        count_aux = count_aux + 1
+    folder = {}
+    folder[folder_name] = []
 
-    if(at_counter == 1):
-        split_mail = mail.split("@")
-        if(4 <= len(split_mail[0]) < 15):
-            if(point_counter != 0):
-                split_mail_after_at = split_mail[1].split(".")
-                if(2 < len(split_mail_after_at[0]) < 20) and (2 <= len(split_mail_after_at[point_counter]) < 5):
-                    return True
-                
-    return False
-                
-def create_folder():
-    folder = []
-    folder_name = input("Ingrese el nombre de la carpeta creada: ")
-    folder.append(0)
-    folder[0] = folder_name
-    return folder
+    user_folders[mail].append(folder)
+
+    return folder, "Carpeta creada con exito."
 
 def folder_menu(folder):
     navegation_option = 0
