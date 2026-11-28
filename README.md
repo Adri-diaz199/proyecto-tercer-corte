@@ -111,7 +111,11 @@ sound-vault/
    ```bash
    pip install kivy
    ```
+4. Instala dependencia necesaria para windows (soporte de archivos mp3):
 
+   ```bash
+   python -m pip install "kivy[media]"
+   ```
 ## Ejecución
 
 Para iniciar la aplicación, ejecuta el archivo principal de la interfaz desde la raíz del proyecto:
