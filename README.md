@@ -24,7 +24,7 @@ Puedes explorar una presentación web detallada sobre la arquitectura, el flujo 
 
 * **Navegación Rápida:** Incluye una barra lateral (*sidebar*) dentro de la vista de carpeta para cambiar entre colecciones sin regresar al menú principal.
 
-* **Búsqueda Algorítmica Primitiva (`search_folders`):** Implementada mediante comparación carácter por carácter (ventana deslizante con ciclos `for` anidados) sin alterar el texto de entrada, conservando literalmente todos los espacios (al inicio, en medio y al final) e ignorando diferencias entre mayúsculas y minúsculas.
+* **Búsqueda Algorítmica (`search_folders`):** Implementada mediante comparación carácter por carácter (ventana deslizante con ciclos `for` anidados) sin alterar el texto de entrada, conservando literalmente todos los espacios (al inicio, en medio y al final) e ignorando diferencias entre mayúsculas y minúsculas.
 
 ### 3. Gestión de Pistas de Audio
 
